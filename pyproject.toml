@@ -1,19 +1,19 @@
-# cu12 dev/runtime environment for this mmengine fork.
+# cu128 dev/runtime environment for this mmengine fork.
 #
 # uv *virtual* project (it is not itself a package). `uv sync` provisions the
-# validated cu12 dependency stack (incl. setuptools<81, which still ships
+# validated cu128 dependency stack (incl. setuptools<81, which still ships
 # pkg_resources that the OpenMMLab setup.py files import). The mmengine source
 # itself is then installed editable by `just sync` via:
 #     uv pip install -e . --no-build-isolation
 # (run inside this .venv, so the pinned setuptools<81 is used for the build).
 [project]
-name = "mmengine-cu12-devenv"
+name = "mmengine-cu128-devenv"
 version = "0.0.0"
-description = "cu12 (torch 2.1.0 + cu121) dev/runtime env for the mmengine fork"
+description = "cu128 (torch 2.8.0 + cu128) dev/runtime env for the mmengine fork"
 requires-python = ">=3.10,<3.11"
 dependencies = [
-    "torch==2.1.0",
-    "torchvision==0.16.0",
+    "torch==2.8.0",
+    "torchvision==0.23.0",
     "numpy<2",
     "setuptools<81",
     "wheel",
@@ -31,10 +31,10 @@ dependencies = [
 package = false
 
 [tool.uv.sources]
-torch = { index = "pytorch-cu121" }
-torchvision = { index = "pytorch-cu121" }
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
 
 [[tool.uv.index]]
-name = "pytorch-cu121"
-url = "https://download.pytorch.org/whl/cu121"
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
 explicit = true
